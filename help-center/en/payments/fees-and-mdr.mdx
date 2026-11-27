@@ -21,15 +21,19 @@ The amounts shown on this page are always the ones **currently in effect** for y
 | **Antifraud** | Per credit card transaction | R$ 0.44 |
 | **Transfer** | Per withdrawal/transfer | R$ 3.67 |
 
-## Credit card MDR
+## Credit card cost
 
-The **MDR** is the percentage charged on the sale amount paid by card, and it grows with the number of installments. The screen shows the full table from **1x to 12x**. Examples:
+The card cost is the **MDR** (Pagar.me's percentage on the sale) plus **automatic anticipation**, which makes an installment sale land all at once. Anticipation is charged per installment brought forward — that is why the cost grows with the number of installments.
 
-| Installments | MDR (example) |
-|---|---|
-| 1x (single payment) | 3.89% |
-| 6x | 12.36% |
-| 12x | 21.24% |
+The cost depends on the **payout period** chosen in [Setting up transfers](/help-center/en/payments/transfers). The screen shows the full table from **1x to 12x** for your period. Examples:
+
+| Installments | Receive in D+30 (example) | Receive in D+15 (example) |
+|---|---|---|
+| 1x (single payment) | 3.89% | 5.09% |
+| 6x | 12.36% | 12.44% |
+| 12x | 21.24% | 20.85% |
+
+With anticipation **off**, the cost drops to the pure MDR, but installments land month by month.
 
 ## PIX and boleto
 
@@ -57,7 +61,7 @@ The installment table shows, for each option: the MDR (plus the platform fee), t
 
 | Method | Period (example) |
 |---|---|
-| **Credit card** | settles in D+30 (automatic anticipation may apply) |
+| **Credit card** | with automatic anticipation, the whole sale in D+30 or D+15, depending on the chosen period; without it, each installment month by month |
 | **Boleto** | a few business days |
 | **PIX** | same day |
 
