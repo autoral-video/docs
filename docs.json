@@ -279,7 +279,11 @@
                 "group": "Checkouts",
                 "pages": [
                   "api-reference/checkouts/list",
-                  "api-reference/checkouts/show"
+                  "api-reference/checkouts/show",
+                  "api-reference/checkouts/create-sales-link",
+                  "api-reference/community/list-groups",
+                  "api-reference/community/create-offer",
+                  "api-reference/digital-products/create"
                 ]
               },
               {

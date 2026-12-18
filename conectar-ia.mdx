@@ -72,9 +72,14 @@ Se você usa domínio próprio, ele também funciona (`https://cursos.seudominio
 | `list-leads` | Leads dos checkouts | `leads:read` |
 | `list-coupons` | Cupons | `coupons:read` |
 | `list-offers` | Ofertas | `offers:read` |
+| `list-checkouts`, `get-checkout` | Links de venda, com o endereço público e os preços por moeda | `checkouts:read` |
+| `create-sales-link` | Cria um link de venda pronto (produto, oferta e checkout) para um curso ou produto digital com arquivo e devolve o endereço. Preço abaixo da metade do que o curso já cobra exige sua confirmação | `checkouts:write` |
+| `list-community-groups` | Grupos da comunidade e quais podem ser vendidos | `checkouts:read` + `classes:write` ou `mentoria:moderate` |
+| `create-community-offer` | Vende acesso a grupos vinculados da comunidade, sem curso. Grupo aberto não é convertido pelo assistente: mude o acesso dele no painel antes | `checkouts:write` + `classes:write` ou `mentoria:moderate` |
+| `create-digital-product` | Cria produto digital com link de venda pausado; você sobe os arquivos e ativa no painel | `products:write` + `checkouts:write` |
 | `grant-access` | Libera acesso de um aluno a um curso | `access:write` |
 | `revoke-access` | Revoga um acesso | `access:write` |
-| `create-coupon` | Cria cupom de desconto | `coupons:write` |
+| `create-coupon` | Cria cupom de desconto, para tudo ou só para alguns cursos | `coupons:write` |
 | `create-lead` | Registra um lead em um checkout | `leads:write` |
 
 O servidor orienta o assistente a pedir sua confirmação antes de qualquer ação que altera dados. Reembolso e cancelamento de assinatura não estão disponíveis pelo assistente.

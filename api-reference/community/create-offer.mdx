@@ -1,0 +1,36 @@
+---
+title: "Criar oferta de comunidade"
+api: "POST /v1/community-offers"
+description: "Vende acesso a grupos da comunidade sem curso: cria a oferta, o link de checkout e a página de vendas."
+---
+
+**Escopo:** `checkouts:write` e também `classes:write` ou `mentoria:moderate` · aceita `Idempotency-Key`
+
+<ParamField body="name" type="string" required>Nome da oferta (até 120 caracteres).</ParamField>
+<ParamField body="description" type="string">O que o membro ganha.</ParamField>
+<ParamField body="group_ids" type="array">Grupos vendidos. Obrigatório quando `all_groups` não é `true`.</ParamField>
+<ParamField body="all_groups" type="boolean">A comunidade inteira, inclusive grupos criados depois.</ParamField>
+<ParamField body="price" type="number" required>Preço em reais (ex.: `49.90`).</ParamField>
+<ParamField body="payment_type" type="string">`one_time` (padrão) ou `subscription`.</ParamField>
+<ParamField body="billing_period" type="string">Obrigatório em assinatura: `month`, `quarter`, `semester` ou `year`.</ParamField>
+<ParamField body="access_days" type="integer">Só pagamento único: dias de acesso. Vazio = vitalício.</ParamField>
+<ParamField body="convert_open_groups" type="boolean">Obrigatório (`true`) quando algum grupo escolhido é aberto: ao vender, ele passa a ser pago e só quem comprar continua entrando.</ParamField>
+
+Grupos por convite (`manual`) são recusados. Plano só Autoral Store responde `402`.
+
+<ResponseExample>
+```json 201
+{
+  "data": {
+    "id": 21,
+    "name": "Comunidade VIP",
+    "course_id": 9,
+    "is_active": true,
+    "url": "https://seu-dominio/checkout/comunidade-vip-x8w2pq",
+    "payment_methods": ["card"],
+    "prices": [{ "currency": "BRL", "price": "49.90" }]
+  },
+  "meta": { "community_page_url": "https://seu-dominio/community/comunidade-vip" }
+}
+```
+</ResponseExample>

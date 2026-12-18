@@ -29,7 +29,9 @@ description: "Cria um cupom de desconto."
 <ParamField body="is_active" type="boolean">Default `true`.</ParamField>
 <ParamField body="starts_at" type="string">ISO date.</ParamField>
 <ParamField body="expires_at" type="string">ISO date (após `starts_at`).</ParamField>
-<ParamField body="applies_to_all_products" type="boolean">Default `true`.</ParamField>
+<ParamField body="applies_to_all_products" type="boolean">Default `true` quando não há `product_ids` nem `course_ids`.</ParamField>
+<ParamField body="product_ids" type="array">Restringe o cupom a esses produtos.</ParamField>
+<ParamField body="course_ids" type="array">Restringe o cupom aos produtos que esses cursos têm hoje. Um link de venda criado depois não entra.</ParamField>
 
 <RequestExample>
 ```bash cURL

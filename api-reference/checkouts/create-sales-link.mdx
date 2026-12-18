@@ -1,0 +1,61 @@
+---
+title: "Criar link de venda"
+api: "POST /v1/sales-links"
+description: "Cria produto, oferta (com preço por moeda) e checkout de um curso numa chamada, como o construtor de links do painel."
+---
+
+**Escopo:** `checkouts:write` · aceita `Idempotency-Key`
+
+Os campos não informados seguem o padrão do painel: pagamento único, acesso vitalício, PIX + cartão à vista + cartão parcelado (até 12x), telefone e endereço obrigatórios, link já ativo.
+
+<ParamField body="course_id" type="integer" required>Curso que o comprador recebe. Curso de oferta de comunidade não é aceito.</ParamField>
+<ParamField body="name" type="string" required>Nome do link, exibido no checkout.</ParamField>
+<ParamField body="description" type="string">Descrição curta exibida no checkout.</ParamField>
+<ParamField body="price" type="number" required>Preço em unidades da moeda (ex.: `297.00`), não em centavos.</ParamField>
+<ParamField body="currency" type="string">`BRL` (padrão), `USD` ou `EUR`. USD e EUR exigem Stripe ou PayPal conectado (planos pagos) e vendem pelo checkout internacional.</ParamField>
+<ParamField body="additional_prices" type="array">Até 2 preços em outras moedas: `[{"currency": "USD", "price": 59}]`.</ParamField>
+<ParamField body="payment_type" type="string">`one_time` (padrão) ou `subscription`.</ParamField>
+<ParamField body="billing_period" type="string">Obrigatório em assinatura: `month`, `quarter`, `semester` ou `year`.</ParamField>
+<ParamField body="payment_methods" type="array">Formas de pagamento em real: `pix`, `card`, `card_installments`, `boleto`. Só entram as que estiverem conectadas.</ParamField>
+<ParamField body="max_installments" type="integer">1 a 12. Padrão `12`.</ParamField>
+<ParamField body="class_id" type="integer">Turma do curso, aberta ou em andamento. Turma com vagas limitadas aceita só cartão e pagamento único.</ParamField>
+<ParamField body="access_type" type="string">`lifetime` (padrão) ou `temporary`.</ParamField>
+<ParamField body="access_duration" type="string">Obrigatório em acesso temporário: `monthly`, `quarterly`, `semiannual`, `annual` ou `custom`.</ParamField>
+<ParamField body="access_days" type="integer">Obrigatório quando `access_duration` é `custom`.</ParamField>
+<ParamField body="is_active" type="boolean">Padrão `true`.</ParamField>
+
+Produto digital (`kind: digital`) só aceita link depois de ter arquivo para download.
+
+Erros: `402 plan_limit_exceeded` (limite de checkouts do plano), `422 platform_limit_exceeded` e `422 validation_error` (moeda sem gateway, turma de outro curso, nenhuma forma de pagamento conectada).
+
+<RequestExample>
+```bash cURL
+curl https://seu-dominio/api/v1/sales-links \
+  -H "Authorization: Bearer aut_..." \
+  -H "Idempotency-Key: link-fotografia-297" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "course_id": 1,
+    "name": "Curso de Fotografia",
+    "price": 297
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json 201
+{
+  "data": {
+    "id": 12,
+    "name": "Curso de Fotografia",
+    "slug": "curso-de-fotografia-k3p9qa",
+    "course_id": 1,
+    "offer_id": 40,
+    "is_active": true,
+    "url": "https://seu-dominio/checkout/curso-de-fotografia-k3p9qa",
+    "payment_methods": ["pix", "card", "card_installments"],
+    "prices": [{ "currency": "BRL", "price": "297.00" }]
+  }
+}
+```
+</ResponseExample>

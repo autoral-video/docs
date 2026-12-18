@@ -1,0 +1,24 @@
+---
+title: "Criar produto digital"
+api: "POST /v1/digital-products"
+description: "Cria um produto digital (arquivos para download) com oferta e link de checkout."
+---
+
+**Escopo:** `products:write` e `checkouts:write` · aceita `Idempotency-Key`
+
+Envie como `multipart/form-data`. Sem arquivo, o link nasce **pausado**: suba os arquivos e ative a venda no painel.
+
+<ParamField body="name" type="string" required>Nome do produto.</ParamField>
+<ParamField body="description" type="string">O que o comprador recebe.</ParamField>
+<ParamField body="price" type="number" required>Preço em reais, mínimo `1.00`.</ParamField>
+<ParamField body="files[]" type="file">Até 20 arquivos de até 300 MB (PDF, Office, ZIP, áudio, vídeo, imagem). Contam no armazenamento do plano.</ParamField>
+
+<RequestExample>
+```bash cURL
+curl https://seu-dominio/api/v1/digital-products \
+  -H "Authorization: Bearer aut_..." \
+  -F "name=E-book de Receitas" \
+  -F "price=39" \
+  -F "files[]=@receitas.pdf"
+```
+</RequestExample>

@@ -1,0 +1,20 @@
+---
+title: "Listar grupos da comunidade"
+api: "GET /v1/community-groups"
+description: "Grupos da comunidade com o modo de acesso, para escolher o que vender."
+---
+
+**Escopo:** `checkouts:read` e também `classes:write` ou `mentoria:moderate`
+
+`access_mode`: `open` (qualquer membro entra), `course_linked` (entra quem tem acesso a um curso ou oferta) ou `manual` (por convite; não pode ser vendido).
+
+<ResponseExample>
+```json 200
+{
+  "data": [
+    { "id": 3, "name": "VIP", "access_mode": "course_linked", "sellable": true, "is_active": true, "linked_courses_and_offers": 1 },
+    { "id": 4, "name": "Mentorados", "access_mode": "manual", "sellable": false, "is_active": true, "linked_courses_and_offers": 0 }
+  ]
+}
+```
+</ResponseExample>
