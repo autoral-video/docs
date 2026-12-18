@@ -1,0 +1,88 @@
+---
+title: "Conectar ao Claude, ChatGPT e Cursor (MCP)"
+description: "Conecte sua área de membros a assistentes de IA pelo servidor MCP da autoral.me e consulte alunos, vendas e cursos, ou libere acessos, conversando."
+---
+
+A autoral.me tem um **servidor MCP** (Model Context Protocol) em cada área de membros. Com ele, o Claude, o ChatGPT, o Cursor e outros assistentes acessam a sua área de membros diretamente: você pergunta em português e o assistente consulta ou age por você, sem escrever código.
+
+> "Quem comprou essa semana e ainda não entrou no curso?"
+
+> "Libera 30 dias do curso de Excel para a maria@exemplo.com"
+
+> "Cria um cupom BLACK50 de 50% que vale até domingo"
+
+## Endereço do servidor
+
+O endereço é o domínio da sua área de membros seguido de `/mcp`:
+
+```
+https://sua-escola.autoral.me/mcp
+```
+
+Se você usa domínio próprio, ele também funciona (`https://cursos.seudominio.com.br/mcp`). O endereço pronto para copiar fica em **Configurações → API e assistentes de IA**.
+
+## Conectar
+
+<Tabs>
+  <Tab title="Claude">
+    1. Em **Configurações → Conectores**, clique em **Adicionar conector personalizado**.
+    2. Cole o endereço do servidor e clique em **Conectar**.
+    3. Entre com a conta do painel da sua área de membros e clique em **Permitir acesso**.
+  </Tab>
+  <Tab title="ChatGPT">
+    1. Em **Configurações → Aplicativos e conectores**, crie um conector.
+    2. Cole o endereço do servidor e escolha **OAuth** como autenticação.
+    3. Entre com a conta do painel e clique em **Permitir acesso**.
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http autoral https://sua-escola.autoral.me/mcp
+    ```
+
+    Na primeira chamada o Claude Code abre o navegador para você autorizar.
+  </Tab>
+  <Tab title="Cursor e outros (token)">
+    Clientes que não fazem OAuth podem usar um [token de API](/authentication/creating-tokens) no cabeçalho:
+
+    ```json
+    {
+      "mcpServers": {
+        "autoral": {
+          "url": "https://sua-escola.autoral.me/mcp",
+          "headers": { "Authorization": "Bearer aut_..." }
+        }
+      }
+    }
+    ```
+
+    Com token, o assistente só enxerga as ferramentas dos [escopos](/authentication/scopes) do token.
+  </Tab>
+</Tabs>
+
+## O que o assistente pode fazer
+
+| Ferramenta | O que faz | Permissão |
+|---|---|---|
+| `get-account-overview` | Mostra a área de membros e o plano conectados | — |
+| `list-courses`, `get-course` | Cursos e grade de módulos | `courses:read` |
+| `search-students`, `get-student` | Busca alunos por nome ou e-mail | `students:read` |
+| `list-accesses` | Quem tem acesso a qual curso, até quando | `access:read` |
+| `list-payments` | Pagamentos (valores em centavos) | `payments:read` |
+| `list-subscriptions` | Assinaturas | `subscriptions:read` |
+| `list-leads` | Leads dos checkouts | `leads:read` |
+| `list-coupons` | Cupons | `coupons:read` |
+| `list-offers` | Ofertas | `offers:read` |
+| `grant-access` | Libera acesso de um aluno a um curso | `access:write` |
+| `revoke-access` | Revoga um acesso | `access:write` |
+| `create-coupon` | Cria cupom de desconto | `coupons:write` |
+| `create-lead` | Registra um lead em um checkout | `leads:write` |
+
+O servidor orienta o assistente a pedir sua confirmação antes de qualquer ação que altera dados. Reembolso e cancelamento de assinatura não estão disponíveis pelo assistente.
+
+## Permissões e segurança
+
+- **Conectado por OAuth**, o assistente tem as mesmas permissões do seu usuário no painel. Quem não tem acesso ao painel não consegue autorizar.
+- **Conectado por token**, valem só os escopos do token, como na API.
+- A conexão vale só para a área de membros em que você autorizou. O acesso é renovado automaticamente enquanto você usa; depois de 30 dias sem uso, é preciso autorizar de novo.
+- Para desconectar, vá em **Configurações → API e assistentes de IA → Conexões ativas** e clique em **Desconectar**. Tokens de API se revogam na mesma tela.
+- O assistente segue o mesmo [limite de requisições](/essentials/rate-limiting) do seu plano.
